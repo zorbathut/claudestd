@@ -57,4 +57,4 @@ Per CLAUDE-general.md, silent error handling is banned. In TypeScript terms:
 
 ## Testing
 
-Vitest conventions apply on top of the general testing rules: a test file sits beside the module it tests (`stack.ts`, `stack.test.ts`); keep shared fakes and fixtures in a common support directory and extend those instead of hand-rolling per-file copies; mark slow real-tool integration tests (real git, real subprocesses) so the default suite stays fast, and include them in the full run before committing.
+Vitest conventions apply on top of the general testing rules: a test file sits beside the module it tests (`stack.ts`, `stack.test.ts`); keep shared fakes and fixtures in a common support directory and extend those instead of hand-rolling per-file copies; mark slow real-tool integration tests (real git, real subprocesses) so the default suite stays fast, and include them in the full run before committing. The listing to diff when checking what runs is `vitest list | sort`.

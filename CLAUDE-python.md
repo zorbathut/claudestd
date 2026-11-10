@@ -21,4 +21,12 @@ Pass external effects (subprocess runners, HTTP clients, clock, filesystem-heavy
 
 ## Testing
 
-pytest conventions apply on top of the general testing rules: keep shared fakes/fixtures in a common support directory and extend those instead of hand-rolling per-file copies; mark slow real-tool integration tests opt-in (`-m slow`-style markers) so the default suite stays fast.
+pytest conventions apply on top of the general testing rules: keep shared fakes/fixtures in a common support directory and extend those instead of hand-rolling per-file copies; mark slow real-tool integration tests opt-in (`-m slow`-style markers) so the default suite stays fast. Deselecting them via `addopts = -m "not slow"` deselects them even when named by node id; run one with `-m slow`. The listing to diff when checking what runs is `pytest --collect-only -q | grep '::' | sort` (the bare output ends with a timing line that never diffs clean).
+
+## Imports
+
+In a CLI, lazy-import heavy optional dependencies inside the code path that needs them, so unrelated commands start fast and don't require them installed.
+
+## YAML
+
+Use `ruamel.yaml` (YAML 1.2), never PyYAML: YAML 1.1 misreads values like `1:0.0` as sexagesimal floats and `no`/`yes` as booleans. Use the round-trip loader for files a human edits, so comments and quoting survive a load → mutate → dump, and the safe loader for machine files.
