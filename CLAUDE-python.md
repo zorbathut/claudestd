@@ -15,6 +15,8 @@ Python has keyword defaults but no overloads; the deciding axis is the *nature o
 
 Per CLAUDE-general.md, silent error handling is banned. In Python terms: a bare `except:` (or `except Exception: pass`) is a bug. If something fails, it must be reported via the project's logging facility or raised.
 
+Keep secrets out of what gets reported: httpx puts the request URL, query-string API keys included, into its exception text and its INFO logs. Route upstream error text through one redacting helper before it reaches a log, an error message or a response.
+
 ## Dependency Injection at Seam Boundaries
 
 Pass external effects (subprocess runners, HTTP clients, clock, filesystem-heavy helpers) as parameters at module/stage boundaries; production callers wire in real implementations at the entry point, tests pass fakes. Don't bypass this by importing `subprocess` (or similar) directly inside logic code — it destroys the testable seam.
